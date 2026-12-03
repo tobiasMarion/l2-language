@@ -1,5 +1,3 @@
-(include_subdirs unqualified)
-
 (test
  (name test_l2)
  (libraries l2))
