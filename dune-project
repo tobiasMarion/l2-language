@@ -1,5 +1,7 @@
 (lang dune 3.25)
 
+(using menhir 3.0)
+
 (name l2)
 
 (version 0.1.0)
@@ -34,6 +36,8 @@
   (ocaml
    (>= 5.4))
   dune
+  (menhir
+   (>= 20260209))
   ; Development tools: installed only with --with-dev-setup
   (ocaml-lsp-server :with-dev-setup)
   (ocamlformat

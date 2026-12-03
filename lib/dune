@@ -1,2 +1,9 @@
 (library
  (name l2))
+
+; generates lexer.ml with ocamllex and parser.ml with Menhir
+
+(ocamllex lexer)
+
+(menhir
+ (modules parser))
