@@ -15,12 +15,14 @@ Final project for *Programming Languages I* (INF05029) at the Federal University
 
 The interpreter follows the classic pipeline:
 
-| Phase             | Input → output                  | Specification                                  |
-| ----------------- | ------------------------------- | ---------------------------------------------- |
-| Lexical analysis  | source text → tokens            | regular expressions (ocamllex)                 |
-| Syntax analysis   | tokens → abstract syntax tree   | LR grammar (Menhir)                            |
-| Semantic analysis | AST → type `T`                  | type system, `Γ ⊢ e : T`                       |
-| Evaluation        | AST and store → value and store | big-step operational semantics, `e, σ ⇓ v, σ′` |
+| Phase             | Input → output                  | Specification                                  | File                                                                  |
+| ----------------- | ------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------- |
+| Lexical analysis  | source text → tokens            | regular expressions (ocamllex)                 | [`lib/lexer.mll`](lib/lexer.mll)                                      |
+| Syntax analysis   | tokens → abstract syntax tree   | LR grammar (Menhir)                            | [`lib/parser.mly`](lib/parser.mly), [`lib/parse.ml`](lib/parse.ml)    |
+| Semantic analysis | AST → type `T`                  | type system, `Γ ⊢ e : T`                       | [`lib/type_inference.ml`](lib/type_inference.ml)                      |
+| Evaluation        | AST and store → value and store | big-step operational semantics, `e, σ ⇓ v, σ′` | [`lib/big_step.ml`](lib/big_step.ml)                                  |
+
+[`lib/interpreter.ml`](lib/interpreter.ml) runs the four phases in order, and [`bin/main.ml`](bin/main.ml) reads the program and prints the result.
 
 The **abstract syntax** (`ast`, `tp`, `bop`) is the module every phase shares: the parser builds it, and the type inference and the evaluator traverse it. It is defined in [`lib/ast.ml`](lib/ast.ml), from the definition given by the course in [`docs/ast_datatypes.md`](docs/ast_datatypes.md). The assignment statement, with L2's syntax, typing rules and semantics, is in [`docs/assignment.pdf`](docs/assignment.pdf).
 
@@ -68,7 +70,8 @@ From the repository root:
 
 ```sh
 dune build          # compile
-dune exec l2        # run
+dune exec l2 -- examples/factorial.l2  # run a program from a file
+dune exec l2 < examples/factorial.l2   # or from standard input
 dune test           # run the tests
 dune build --watch  # recompile on every save
 dune utop lib       # REPL with the library loaded

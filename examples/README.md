@@ -2,6 +2,7 @@
 
 L2 programs in the concrete syntax of the assignment
 (`let x : T = e1 in {e2}`, `while e1 do {e2}`, `if e1 then {e2} else {e3}`).
+Run one with `dune exec l2 -- examples/factorial.l2`.
 
 | Example                            | Shows                              | Result      |
 | ---------------------------------- | ---------------------------------- | ----------- |
