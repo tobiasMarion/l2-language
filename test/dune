@@ -1,5 +1,6 @@
-(include_subdirs unqualified)
-
 (test
  (name test_l2)
- (libraries l2))
+ (libraries l2)
+ ; the interpreter tests run the example programs
+ (deps
+  (glob_files ../examples/*.l2)))

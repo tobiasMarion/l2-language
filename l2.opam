@@ -23,6 +23,7 @@ bug-reports: "https://github.com/tobiasMarion/l2-language/issues"
 depends: [
   "ocaml" {>= "5.4"}
   "dune" {>= "3.25"}
+  "menhir" {>= "20260209"}
   "ocaml-lsp-server" {with-dev-setup}
   "ocamlformat" {with-dev-setup & = "0.29.0"}
   "utop" {with-dev-setup}
