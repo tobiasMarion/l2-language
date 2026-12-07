@@ -25,6 +25,11 @@ let test_precedence () =
     parse "true || false && true"
     = Binop (Or, Bool true, Binop (And, Bool false, Bool true)));
   assert (parse "not true && false" = Binop (And, Not (Bool true), Bool false));
+  assert (parse "not 1 < 2" = Not (Binop (Lt, Num 1, Num 2)));
+  assert (
+    parse "true && not x = y"
+    = Binop (And, Bool true, Not (Binop (Eq, Id "x", Id "y"))));
+  assert (parse "not not true" = Not (Not (Bool true)));
   assert (parse "!x + 1" = Binop (Sum, Deref (Id "x"), Num 1));
   assert (parse "x := !x + 1" = Asg ("x", Binop (Sum, Deref (Id "x"), Num 1)))
 

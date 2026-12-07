@@ -57,7 +57,12 @@ or_:
   | e = and_                  { e }
 
 and_:
-  | a = and_ AND b = cmp      { Binop (And, a, b) }
+  | a = and_ AND b = neg      { Binop (And, a, b) }
+  | e = neg                   { e }
+
+(* not sits above the comparisons, so not 1 < 2 is not (1 < 2) *)
+neg:
+  | NOT e = neg               { Not e }
   | e = cmp                   { e }
 
 (* sum on both sides, so 1 < 2 < 3 is not accepted *)
@@ -81,7 +86,6 @@ prod:
 unary:
   | BANG e = unary            { Deref e }
   | NEW e = unary             { New e }
-  | NOT e = unary             { Not e }
   | e = atom                  { e }
 
 (* let, if and while always end with }, so we can treat them like
