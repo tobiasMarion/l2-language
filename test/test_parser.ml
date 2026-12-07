@@ -31,6 +31,9 @@ let test_precedence () =
     = Binop (And, Bool true, Not (Binop (Eq, Id "x", Id "y"))));
   assert (parse "not not true" = Not (Not (Bool true)));
   assert (parse "!x + 1" = Binop (Sum, Deref (Id "x"), Num 1));
+  assert (parse "-1" = Num (-1));
+  assert (parse "1 - -1" = Binop (Sub, Num 1, Num (-1)));
+  assert (parse "2 * -3" = Binop (Mul, Num 2, Num (-3)));
   assert (parse "x := !x + 1" = Asg ("x", Binop (Sum, Deref (Id "x"), Num 1)))
 
 let test_associativity () =

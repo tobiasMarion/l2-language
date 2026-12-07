@@ -86,6 +86,8 @@ prod:
 unary:
   | BANG e = unary            { Deref e }
   | NEW e = unary             { New e }
+  (* n is in Z, so -1 is a number; 1 - -1 is 1 minus -1 *)
+  | MINUS n = INT             { Num (-n) }
   | e = atom                  { e }
 
 (* let, if and while always end with }, so we can treat them like
