@@ -25,13 +25,29 @@ let test_precedence () =
     parse "true || false && true"
     = Binop (Or, Bool true, Binop (And, Bool false, Bool true)));
   assert (parse "not true && false" = Binop (And, Not (Bool true), Bool false));
+  assert (parse "not 1 < 2" = Not (Binop (Lt, Num 1, Num 2)));
+  assert (
+    parse "true && not x = y"
+    = Binop (And, Bool true, Not (Binop (Eq, Id "x", Id "y"))));
+  assert (parse "not not true" = Not (Not (Bool true)));
   assert (parse "!x + 1" = Binop (Sum, Deref (Id "x"), Num 1));
+  assert (parse "new 1 + 2" = New (Binop (Sum, Num 1, Num 2)));
+  assert (parse "x := new 1 < 2" = Asg ("x", New (Binop (Lt, Num 1, Num 2))));
+  assert (
+    parse "new !x + 1; y"
+    = Seq (New (Binop (Sum, Deref (Id "x"), Num 1)), Id "y"));
+  assert (parse "!(new 1)" = Deref (New (Num 1)));
+  assert (parse "-1" = Num (-1));
+  assert (parse "1 - -1" = Binop (Sub, Num 1, Num (-1)));
+  assert (parse "2 * -3" = Binop (Mul, Num 2, Num (-3)));
   assert (parse "x := !x + 1" = Asg ("x", Binop (Sum, Deref (Id "x"), Num 1)))
 
 let test_associativity () =
   assert (parse "8 - 4 - 2" = Binop (Sub, Binop (Sub, Num 8, Num 4), Num 2));
   assert (parse "8 / 4 / 2" = Binop (Div, Binop (Div, Num 8, Num 4), Num 2));
   assert (parse "x; y; z" = Seq (Id "x", Seq (Id "y", Id "z")));
+  assert (parse "x := y := 1" = Asg ("x", Asg ("y", Num 1)));
+  assert (parse "x := y := 1; z" = Seq (Asg ("x", Asg ("y", Num 1)), Id "z"));
   assert (parse "!!r" = Deref (Deref (Id "r")))
 
 let test_constructs () =

@@ -45,9 +45,15 @@ expr:
   | a = asg SEMI b = expr     { Seq (a, b) }
   | e = asg                   { e }
 
-(* you can only assign to a variable name, so 1 := 2 fails here *)
+(* you can only assign to a variable name, so 1 := 2 fails here.
+   asg is on the right, so x := y := 1 turns into x := (y := 1) *)
 asg:
-  | x = ID ASSIGN e = or_     { Asg (x, e) }
+  | x = ID ASSIGN e = asg     { Asg (x, e) }
+  | e = alloc                 { e }
+
+(* new takes everything on its right, so new 1 + 2 is new (1 + 2) *)
+alloc:
+  | NEW e = alloc             { New e }
   | e = or_                   { e }
 
 (* the rule calls itself on the left, so 8 / 4 / 2 is (8 / 4) / 2 *)
@@ -56,7 +62,12 @@ or_:
   | e = and_                  { e }
 
 and_:
-  | a = and_ AND b = cmp      { Binop (And, a, b) }
+  | a = and_ AND b = neg      { Binop (And, a, b) }
+  | e = neg                   { e }
+
+(* not sits above the comparisons, so not 1 < 2 is not (1 < 2) *)
+neg:
+  | NOT e = neg               { Not e }
   | e = cmp                   { e }
 
 (* sum on both sides, so 1 < 2 < 3 is not accepted *)
@@ -76,11 +87,11 @@ prod:
   | a = prod DIV b = unary    { Binop (Div, a, b) }
   | e = unary                 { e }
 
-(* calls itself so that !!r works *)
+(* calls itself so that !!r works; !(new 1) needs the parentheses *)
 unary:
   | BANG e = unary            { Deref e }
-  | NEW e = unary             { New e }
-  | NOT e = unary             { Not e }
+  (* n is in Z, so -1 is a number; 1 - -1 is 1 minus -1 *)
+  | MINUS n = INT             { Num (-n) }
   | e = atom                  { e }
 
 (* let, if and while always end with }, so we can treat them like
