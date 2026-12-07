@@ -32,6 +32,8 @@ let test_associativity () =
   assert (parse "8 - 4 - 2" = Binop (Sub, Binop (Sub, Num 8, Num 4), Num 2));
   assert (parse "8 / 4 / 2" = Binop (Div, Binop (Div, Num 8, Num 4), Num 2));
   assert (parse "x; y; z" = Seq (Id "x", Seq (Id "y", Id "z")));
+  assert (parse "x := y := 1" = Asg ("x", Asg ("y", Num 1)));
+  assert (parse "x := y := 1; z" = Seq (Asg ("x", Asg ("y", Num 1)), Id "z"));
   assert (parse "!!r" = Deref (Deref (Id "r")))
 
 let test_constructs () =

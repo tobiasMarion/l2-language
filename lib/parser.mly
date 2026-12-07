@@ -45,9 +45,10 @@ expr:
   | a = asg SEMI b = expr     { Seq (a, b) }
   | e = asg                   { e }
 
-(* you can only assign to a variable name, so 1 := 2 fails here *)
+(* you can only assign to a variable name, so 1 := 2 fails here.
+   asg is on the right, so x := y := 1 turns into x := (y := 1) *)
 asg:
-  | x = ID ASSIGN e = or_     { Asg (x, e) }
+  | x = ID ASSIGN e = asg     { Asg (x, e) }
   | e = or_                   { e }
 
 (* the rule calls itself on the left, so 8 / 4 / 2 is (8 / 4) / 2 *)
